@@ -65,7 +65,7 @@
     1000
   );
 
-  camera.position.set(0, 1.4, 7.5);
+  camera.position.set(0, 1.35, 8.5);
 
   const renderer = new THREE.WebGLRenderer({
     canvas: canvas,
@@ -128,51 +128,7 @@
   scene.add(rearRedSoftbox);
   scene.add(rearRedSoftbox.target);
 
-  // Thin luminous background bars reproduce the blue/red studio streaks.
-  const blueBar = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.18, 4.8),
-    new THREE.MeshBasicMaterial({ color: 0x1688ff, transparent: true, opacity: 0.52, blending: THREE.AdditiveBlending, depthWrite: false })
-  );
-  blueBar.position.set(-2.6, 2.2, -3.8);
-  blueBar.rotation.z = -0.22;
-  scene.add(blueBar);
-
-  const blueGlowBar = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.55, 5.6),
-    new THREE.MeshBasicMaterial({
-      color: 0x087fff,
-      transparent: true,
-      opacity: 0.08,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false
-    })
-  );
-  blueGlowBar.position.set(-2.6, 2.2, -3.72);
-  blueGlowBar.rotation.z = -0.22;
-  scene.add(blueGlowBar);
-
-  const redGlowBar = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.5, 5.2),
-    new THREE.MeshBasicMaterial({
-      color: 0xff1744,
-      transparent: true,
-      opacity: 0.07,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false
-    })
-  );
-  redGlowBar.position.set(2.7, 2.0, -3.68);
-  redGlowBar.rotation.z = 0.25;
-  scene.add(redGlowBar);
-
-  const redBar = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.16, 4.2),
-    new THREE.MeshBasicMaterial({ color: 0xff1838, transparent: true, opacity: 0.46, blending: THREE.AdditiveBlending, depthWrite: false })
-  );
-  redBar.position.set(2.7, 2.0, -3.7);
-  redBar.rotation.z = 0.25;
-  scene.add(redBar);
-
+  // Keep the backdrop clean: no floating light bars or decorative streaks.
   // ─── SHOWROOM FLOOR ──────────────────────────────────────────
   const floorGeometry = new THREE.CircleGeometry(5.5, 96);
 
@@ -215,33 +171,7 @@
 
   scene.add(platform);
 
-  // ─── BLUE SHOWROOM LIGHT RINGS ───────────────────────────────
-  const ringMaterial = new THREE.MeshBasicMaterial({
-    color: 0x1688ff,
-    transparent: true,
-    opacity: 0.9
-  });
-
-  const ringOuter = new THREE.Mesh(
-    new THREE.TorusGeometry(3.42, 0.025, 12, 128),
-    ringMaterial
-  );
-  ringOuter.rotation.x = Math.PI / 2;
-  ringOuter.position.y = 0.11;
-  scene.add(ringOuter);
-
-  const ringInner = new THREE.Mesh(
-    new THREE.TorusGeometry(2.95, 0.012, 10, 128),
-    new THREE.MeshBasicMaterial({
-      color: 0x00d4ff,
-      transparent: true,
-      opacity: 0.7
-    })
-  );
-  ringInner.rotation.x = Math.PI / 2;
-  ringInner.position.y = 0.115;
-  scene.add(ringInner);
-
+  // The turntable remains a simple solid platform without decorative rings.
   const bluePlatformLight = new THREE.PointLight(0x1688ff, 3.2, 9, 2);
   bluePlatformLight.position.set(0, 0.55, 0);
   scene.add(bluePlatformLight);
@@ -258,36 +188,7 @@
     scene.add(glow);
   });
 
-  const ringGlow = new THREE.MeshBasicMaterial({
-    color: 0x009dff,
-    transparent: true,
-    opacity: 0.82,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false
-  });
-
-  const ringGlowOuter = new THREE.Mesh(
-    new THREE.TorusGeometry(3.47, 0.055, 16, 160),
-    ringGlow
-  );
-  ringGlowOuter.rotation.x = Math.PI / 2;
-  ringGlowOuter.position.y = 0.105;
-  scene.add(ringGlowOuter);
-
-  const ringGlowInner = new THREE.Mesh(
-    new THREE.TorusGeometry(3.12, 0.022, 12, 160),
-    new THREE.MeshBasicMaterial({
-      color: 0x22c7ff,
-      transparent: true,
-      opacity: 0.72,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false
-    })
-  );
-  ringGlowInner.rotation.x = Math.PI / 2;
-  ringGlowInner.position.y = 0.11;
-  scene.add(ringGlowInner);
-
+  // No orbiting or luminous rings around the platform.
   // ─── BMW MODEL ROOT ──────────────────────────────────────────
   const carRoot = new THREE.Group();
 
@@ -534,7 +435,7 @@ const MODEL_URLS = [
       const maxDimension =
         Math.max(size.x, size.y, size.z);
 
-      const desiredSize = 5.15;
+      const desiredSize = 4.65;
 
       const scale =
         desiredSize / maxDimension;
@@ -555,7 +456,7 @@ const MODEL_URLS = [
       carModel.position.z -= scaledCenter.z;
 
       carRoot.visible = true;
-      carRoot.position.set(0, 0.18, 0);
+      carRoot.position.set(0, 0.08, 0);
 
       if (loading) {
         loading.classList.add('hidden');
@@ -997,8 +898,8 @@ const MODEL_URLS = [
 
     carRoot.position.y =
       THREE.MathUtils.lerp(
-        -2.2,
-        0.12,
+        -0.55,
+        0.08,
         ease
       );
 
@@ -1020,20 +921,20 @@ const MODEL_URLS = [
     camera.position.set(
       0,
       THREE.MathUtils.lerp(
-        2.4,
-        1.45,
+        1.8,
+        1.35,
         ease
       ),
       THREE.MathUtils.lerp(
-        9,
-        7.5,
+        9.2,
+        8.5,
         ease
       )
     );
 
     currentCameraTarget.set(
       0,
-      0.9,
+      0.78,
       0
     );
 
@@ -1057,20 +958,18 @@ const MODEL_URLS = [
       progress * progress *
       (3 - 2 * progress);
 
-    carRoot.position.y =
-      0.12 +
-      Math.sin(progress * Math.PI) *
-      0.025;
+    // Keep the car at a fixed height on the turntable throughout every turn.
+    carRoot.position.y = 0.08;
 
     camera.position.set(
       0,
-      1.45,
-      7.5
+      1.35,
+      8.5
     );
 
     currentCameraTarget.set(
       0,
-      0.9,
+      0.78,
       0
     );
 
@@ -1096,33 +995,10 @@ const MODEL_URLS = [
   // ─── INSPECTION CAMERA ───────────────────────────────────────
   function inspectPart(part, progress) {
 
-    const target =
-      new THREE.Vector3(
-        part.camera[0],
-        part.camera[1],
-        part.camera[2]
-      );
-
-    const ease =
-      progress < 0.5
-        ? 2 * progress * progress
-        : 1 - Math.pow(
-            -2 * progress + 2,
-            2
-          ) / 2;
-
-    camera.position.lerpVectors(
-      startCameraPosition,
-      target,
-      ease
-    );
-
-    currentCameraTarget.lerpVectors(
-      startCameraLook,
-      new THREE.Vector3(0, 0.85, 0),
-      ease
-    );
-
+    // Part explanations stay anchored on the same steady full-car view.
+    // Do not fly the camera above or away from the vehicle during inspection.
+    camera.position.set(0, 1.35, 8.5);
+    currentCameraTarget.set(0, 0.78, 0);
     lookAtCar();
   }
 
@@ -1296,24 +1172,10 @@ const MODEL_URLS = [
           1
         );
 
-      const breathe =
-        Math.sin(progress * Math.PI) *
-        0.025;
-
-      carRoot.position.y =
-        0.12 + breathe;
-
-      camera.position.set(
-        0,
-        1.45,
-        7.5
-      );
-
-      currentCameraTarget.set(
-        0,
-        0.9,
-        0
-      );
+      // No vertical bobbing: the car remains planted on the platform.
+      carRoot.position.y = 0.08;
+      camera.position.set(0, 1.35, 8.5);
+      currentCameraTarget.set(0, 0.78, 0);
 
       lookAtCar();
 
@@ -1436,23 +1298,9 @@ const MODEL_URLS = [
           3
         );
 
-      camera.position.lerp(
-        new THREE.Vector3(
-          0,
-          1.45,
-          7.5
-        ),
-        ease
-      );
-
-      currentCameraTarget.lerp(
-        new THREE.Vector3(
-          0,
-          0.9,
-          0
-        ),
-        ease
-      );
+      camera.position.set(0, 1.35, 8.5);
+      currentCameraTarget.set(0, 0.78, 0);
+      carRoot.position.y = 0.08;
 
       lookAtCar();
 
