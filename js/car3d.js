@@ -971,7 +971,7 @@ const MODEL_URLS = [
     new THREE.Vector3(0, 1, 0);
 
   const ENTRANCE_DURATION = 1400;
-  const ROTATION_DURATION = 18000;
+  const ROTATION_DURATION = 6500;
   const PAUSE_DURATION = 6000;
   const PART_DURATION = 3600;
 
