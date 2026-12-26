@@ -301,6 +301,12 @@
 
   // ─── MODEL LOADER ────────────────────────────────────────────
   const loader = new THREE.GLTFLoader();
+
+  // The production BMW M5 GLB uses KHR_draco_mesh_compression.
+  // Configure the matching Three.js r128 DRACO loader before requesting it.
+  const dracoLoader = new THREE.DRACOLoader();
+  dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');
+  loader.setDRACOLoader(dracoLoader);
    
 const MODEL_URLS = [
     'assets/models/bmw_m5_showroom_optimized_50.glb',
