@@ -1762,3 +1762,23 @@ body.cursor-hover .cursor-follower { width: 48px; height: 48px; border-color: va
 @media (max-width: 640px) {
   #bmw-3d-container { min-height: 380px; height: 420px; }
 }
+
+
+/* BMW M5 clean showroom: keep only the solid platform and part information. */
+.showroom-turntable,
+.car-shadow-contact,
+.car-ground-reflection,
+.car-lighting-overlay,
+.inspection-svg-canvas,
+.callout-ring {
+  display: none !important;
+}
+.callout-anchor {
+  width: 12px;
+  height: 12px;
+}
+.callout-dot {
+  width: 7px;
+  height: 7px;
+  box-shadow: 0 0 7px var(--clr-cyan);
+}
