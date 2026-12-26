@@ -971,7 +971,7 @@ const MODEL_URLS = [
     new THREE.Vector3(0, 1, 0);
 
   const ENTRANCE_DURATION = 1400;
-  const ROTATION_DURATION = 6500;
+  const ROTATION_DURATION = 18000;
   const PAUSE_DURATION = 6000;
   const PART_DURATION = 3600;
 
@@ -1050,9 +1050,6 @@ const MODEL_URLS = [
     const eased =
       progress * progress *
       (3 - 2 * progress);
-
-    carRoot.rotation.y =
-      eased * Math.PI * 2;
 
     carRoot.position.y =
       0.12 +
@@ -1212,6 +1209,9 @@ const MODEL_URLS = [
       stateStart = timestamp;
     }
 
+    const frameDelta = Math.min(timestamp - lastTime, 50);
+    lastTime = timestamp;
+
     if (!carModel) {
       renderer.render(
         scene,
@@ -1223,6 +1223,13 @@ const MODEL_URLS = [
       );
 
       return;
+    }
+
+    // Keep the vehicle moving throughout the full presentation, including
+    // beauty shots and part inspections. A capped frame delta avoids jumps
+    // when the browser tab briefly loses focus.
+    if (currentState !== STATES.ENTRANCE && carModel) {
+      carRoot.rotation.y += frameDelta * (Math.PI * 2 / ROTATION_DURATION);
     }
 
     const elapsed =
@@ -1244,7 +1251,6 @@ const MODEL_URLS = [
         currentState = STATES.ROTATION;
         stateStart = timestamp;
 
-        carRoot.rotation.y = 0;
       }
     }
 
@@ -1266,7 +1272,6 @@ const MODEL_URLS = [
         currentState = STATES.PAUSE;
         stateStart = timestamp;
 
-        carRoot.rotation.y = 0;
 
         if (lightOverlay) {
           lightOverlay.style.opacity = '0';
@@ -1452,7 +1457,6 @@ const MODEL_URLS = [
 
         stateStart = timestamp;
 
-        carRoot.rotation.y = 0;
       }
     }
 
