@@ -148,15 +148,7 @@
         </div>
 
         <div class="car-stage" id="car-stage">
-          <!-- Realistic Circular Showroom Turntable Platform -->
-          <div class="showroom-turntable" id="showroom-turntable">
-            <div class="turntable-surface"></div>
-            <div class="turntable-rim"></div>
-            <div class="turntable-light-ring"></div>
-          </div>
-          <div class="car-shadow-contact"></div>
-          <div class="car-ground-reflection"></div>
-          
+          <!-- Clean solid platform is rendered in the 3D scene. -->
           <!-- Realistic Vehicle Container with Dynamic Lighting -->
          <div class="car-model-wrapper" id="car-model-wrapper">
   <div
@@ -174,26 +166,9 @@
     </div>
   </div>
 
-  <div
-    class="car-lighting-overlay"
-    id="car-lighting-overlay"
-  ></div>
 </div>
 
-          <!-- Dynamic SVG Vector Inspection Connector Layer -->
-          <svg class="inspection-svg-canvas" id="inspection-svg-canvas" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs>
-              <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#00d4ff"/>
-                <stop offset="100%" stop-color="#1c6ef3"/>
-              </linearGradient>
-              <filter id="glowFilter" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="2" result="blur" />
-                <feComposite in="SourceGraphic" in2="blur" operator="over" />
-              </filter>
-            </defs>
-            <path id="svg-connector-path" class="svg-connector-path" d="" />
-          </svg>
+          <!-- Part labels remain as clean text cards; no decorative drawing layer. -->
 
           <!-- Intelligent Callout Overlay Layer -->
           <div class="inspection-callouts-container" id="inspection-callouts-container">
