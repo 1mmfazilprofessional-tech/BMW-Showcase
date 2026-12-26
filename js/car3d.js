@@ -418,9 +418,46 @@ const MODEL_URLS = [
         carModel.add(headLight);
       });
 
-      // ─── AUTO CENTER / SCALE ───────────────────────────────
+      // ─── REMOVE DETACHED EXPLODED-PART GEOMETRY ───────────────
+      // Keep the dense assembled-car mesh cluster and discard loose pieces
+      // placed above the roof or below the vehicle in the source GLB.
+      carModel.updateMatrixWorld(true);
+      const meshBounds = [];
+      const meshCenterYs = [];
+      carModel.traverse(function(object) {
+        if (!object.isMesh) return;
+        const bounds = new THREE.Box3().setFromObject(object);
+        if (bounds.isEmpty()) return;
+        const center = new THREE.Vector3();
+        bounds.getCenter(center);
+        meshBounds.push({ mesh: object, bounds: bounds, centerY: center.y });
+        meshCenterYs.push(center.y);
+      });
+      function median(values) {
+        const sorted = values.slice().sort(function(a, b) { return a - b; });
+        const middle = Math.floor(sorted.length / 2);
+        return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+      }
+      if (meshCenterYs.length > 8) {
+        const centerY = median(meshCenterYs);
+        const mad = median(meshCenterYs.map(function(value) { return Math.abs(value - centerY); }));
+        const verticalLimit = Math.max(0.42, mad * 3.2);
+        meshBounds.forEach(function(item) {
+          if (item.bounds.min.y > centerY + verticalLimit ||
+              item.bounds.max.y < centerY - verticalLimit) {
+            item.mesh.visible = false;
+          }
+        });
+      }
 
-      const box = new THREE.Box3().setFromObject(carModel);
+      // Calculate scale and ground contact from the visible car meshes only.
+      const box = new THREE.Box3();
+      carModel.updateMatrixWorld(true);
+      carModel.traverse(function(object) {
+        if (object.isMesh && object.visible) {
+          box.union(new THREE.Box3().setFromObject(object));
+        }
+      });
 
       const size = new THREE.Vector3();
       const center = new THREE.Vector3();
